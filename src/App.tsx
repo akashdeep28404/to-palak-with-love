@@ -408,7 +408,7 @@ const MEMORIES_CONFIG = [
         label: 'Birthday Queen',
         dateLabel: '25 Oct 2026',
         caption: 'Twenty never looked prettier on anyone.',
-        imagePath: '/media/memories/birthday-palak-02.MP4',
+        imagePath: '/media/memories/birthday-palak-02.mp4',
       },
       {
         id: 'birthday-palak-03',

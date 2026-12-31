@@ -130,7 +130,7 @@ If you click **Upload / Swap** on any card, song button, or 3D stage, the file i
 | --- | --- | --- |
 | Main 20th Birthday Polaroid | Photo | `/media/memories/birthday-palak-01.jpg` |
 | A Wish for You ♡ Polaroid | Photo | `/media/memories/birthday-palak-wish.jpg` |
-| Birthday Queen Polaroid | Video (`.MP4`) | `/media/memories/birthday-palak-02.MP4` |
+| Birthday Queen Polaroid | Video (`.mp4`) | `/media/memories/birthday-palak-02.mp4` |
 | Celebrating You Polaroid | Video (`.MP4`) | `/media/memories/birthday-palak-03.MP4` |
 | Smiles & Cake Polaroid | Video (`.MP4`) | `/media/memories/birthday-palak-04.MP4` |
 | Forever My Favourite ♡ Polaroid | Video (`.MP4`) | `/media/memories/birthday-palak-05.MP4` |

@@ -909,16 +909,53 @@ function EditorialMedia({
 }) {
   const storageKey = `media:${slotId || imagePath || label}`;
   const [mediaFailed, setMediaFailed] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
+  const [shouldLoad, setShouldLoad] = useState(false);
   const [customSrc, setCustomSrc] = useState(null);
   const [customIsVideo, setCustomIsVideo] = useState(false);
   const [naturalAspect, setNaturalAspect] = useState(null);
   const [cursorFx, setCursorFx] = useState({ active: false, x: 50, y: 50, rx: 0, ry: 0 });
+  const containerRef = useRef(null);
   const fileInputRef = useRef(null);
+  const retryTimerRef = useRef(null);
 
   useEffect(() => {
     setMediaFailed(false);
+    setRetryCount(0);
     setNaturalAspect(null);
+    return () => clearTimeout(retryTimerRef.current);
   }, [imagePath]);
+
+  useEffect(() => {
+    if (shouldLoad) return;
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setShouldLoad(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '500px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldLoad]);
+
+  const handleMediaError = () => {
+    if (retryCount < 2) {
+      clearTimeout(retryTimerRef.current);
+      retryTimerRef.current = setTimeout(() => {
+        setRetryCount((c) => c + 1);
+      }, 1200 * (retryCount + 1));
+    } else {
+      setMediaFailed(true);
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -972,6 +1009,7 @@ function EditorialMedia({
 
   return (
     <div
+      ref={containerRef}
       role="button"
       tabIndex={0}
       data-memory-holder="true"
@@ -1005,10 +1043,13 @@ function EditorialMedia({
       />
 
       {!mediaFailed && resolvedSrc ? (
+        shouldLoad ? (
         <>
           {renderAsVideo ? (
             <video
+              key={`${resolvedSrc}-${retryCount}`}
               src={resolvedSrc}
+              preload="metadata"
               autoPlay
               loop
               muted
@@ -1019,20 +1060,22 @@ function EditorialMedia({
                   setNaturalAspect(`${videoWidth} / ${videoHeight}`);
                 }
               }}
-              onError={() => setMediaFailed(true)}
+              onError={handleMediaError}
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
             <img
+              key={`${resolvedSrc}-${retryCount}`}
               src={resolvedSrc}
               alt={label}
+              loading="lazy"
               onLoad={(e) => {
                 const { naturalWidth, naturalHeight } = e.currentTarget;
                 if (naturalWidth && naturalHeight) {
                   setNaturalAspect(`${naturalWidth} / ${naturalHeight}`);
                 }
               }}
-              onError={() => setMediaFailed(true)}
+              onError={handleMediaError}
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           )}
@@ -1048,6 +1091,9 @@ function EditorialMedia({
             <Upload className="w-2.5 h-2.5" /> Swap
           </button>
         </>
+        ) : (
+          <div className="h-full w-full animate-pulse bg-[#EFE5DA]" />
+        )
       ) : (
         <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#F7F1EA] via-[#EFE5DA] to-[#E9CECA]/45 p-4 text-center">
           <span className="text-[9px] uppercase tracking-[0.22em] text-[#702C3C]/80">{label}</span>

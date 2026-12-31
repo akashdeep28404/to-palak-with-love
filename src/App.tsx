@@ -2189,7 +2189,7 @@ function ThreeBouquetStage({
         });
       };
 
-      const loadGlbModel = async (slot, url, label = 'Hello Kitty Bouquet', silentError = false) => {
+      const loadGlbModel = async (slot, url, label = 'Hello Kitty Bouquet', silentError = false, retry = 0) => {
         if (!THREE.GLTFLoader) return;
         const isFinalSlot = slot === 'final';
         const targetGroup = isFinalSlot ? glbFinalGroup : glbAssembleGroup;
@@ -2257,7 +2257,12 @@ function ThreeBouquetStage({
             },
             undefined,
             () => {
-              if (!silentError && !disposed) {
+              if (disposed) return;
+              if (retry < 2) {
+                setTimeout(() => {
+                  if (!disposed) loadGlbModel(slot, url, label, silentError, retry + 1);
+                }, 1500 * (retry + 1));
+              } else if (!silentError) {
                 setGlbStatus('Could not decode .glb — check file format.');
               }
             }
@@ -2824,7 +2829,7 @@ function ThreeChocolateStage({ opened, onToggle, reducedMotion }) {
       glbChocoGroup.visible = false;
       chocoContainer.add(glbChocoGroup);
 
-      const loadGlbForSlot = async (slot, url, label, silentError = false) => {
+      const loadGlbForSlot = async (slot, url, label, silentError = false, retry = 0) => {
         if (!THREE.GLTFLoader) return;
         const targetGroup = slot === 'box' ? glbBoxGroup : glbChocoGroup;
         try {
@@ -2876,7 +2881,12 @@ function ThreeChocolateStage({ opened, onToggle, reducedMotion }) {
             },
             undefined,
             () => {
-              if (!silentError && !disposed) {
+              if (disposed) return;
+              if (retry < 2) {
+                setTimeout(() => {
+                  if (!disposed) loadGlbForSlot(slot, url, label, silentError, retry + 1);
+                }, 1500 * (retry + 1));
+              } else if (!silentError) {
                 setStatusMsg(`Could not decode ${label}`);
               }
             }
@@ -3462,7 +3472,7 @@ function ThreeCakeStage({ cakeStage, onBake, reducedMotion }) {
         });
       };
 
-      const loadGlbModel = async (slot, url, label, silentError = false) => {
+      const loadGlbModel = async (slot, url, label, silentError = false, retry = 0) => {
         if (!THREE.GLTFLoader) return;
         const isDoneSlot = slot === 'done';
         const targetGroup = isDoneSlot ? glbDoneGroup : glbAssembleGroup;
@@ -3530,7 +3540,12 @@ function ThreeCakeStage({ cakeStage, onBake, reducedMotion }) {
             },
             undefined,
             () => {
-              if (!silentError && !disposed) {
+              if (disposed) return;
+              if (retry < 2) {
+                setTimeout(() => {
+                  if (!disposed) loadGlbModel(slot, url, label, silentError, retry + 1);
+                }, 1500 * (retry + 1));
+              } else if (!silentError) {
                 setStatusMsg(`Could not decode ${label}`);
               }
             }

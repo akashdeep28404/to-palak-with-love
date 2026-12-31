@@ -154,13 +154,12 @@ If you click **Upload / Swap** on any card, song button, or 3D stage, the file i
 
 | Label | Type | Exact Path |
 | --- | --- | --- |
-| Ambience Mall | Photo | `/media/memories/gurgaon-01.jpg` |
+| Ambience Mall | Photo (`.jpeg`) | `/media/memories/gurgaon-01.jpeg` |
 | Coffee Cafe `<3` | Photo | `/media/memories/gurgaon-mall-02.jpg` |
 | Menuu !! | Photo | `/media/memories/gurgaon-mall-03.jpg` |
 | Cappuccino | Photo | `/media/memories/gurgaon-cappuccino.jpg` |
 | Sweetheart pouring herself in`<3` | Video (`.MOV`) | `/media/memories/gurgaon-waffle.MOV` |
-| The Bus Ride Back (Cover Photo) | Photo | `/media/memories/gurgaon-bus.jpg` |
-| The Bus Ride Back (Video) | Video (`.mp4`) | `/media/memories/gurgaon-video-01.mp4` |
+| The Bus Ride Back (Video) | Video (`.MOV`) | `/media/memories/gurgaon-bus.MOV` |
 | Exploring Together | Video (`.MP4`) | `/media/memories/gurgaon-02.MP4` |
 | Just Us in Gurgaon | Video (`.MP4`) | `/media/memories/gurgaon-03.MP4` |
 

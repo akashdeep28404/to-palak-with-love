@@ -498,7 +498,7 @@ const MEMORIES_CONFIG = [
         label: 'Ambience Mall',
         dateLabel: '15 Dec 2026 · Gurgaon',
         caption: 'Wandering around Ambience Mall together.',
-        imagePath: '/media/memories/gurgaon-01.jpg',
+        imagePath: '/media/memories/gurgaon-01.jpeg',
       },
       {
         id: 'ggn-mall-02',
@@ -533,8 +533,8 @@ const MEMORIES_CONFIG = [
         label: 'The Bus Ride Back',
         dateLabel: '16 Dec 2026 · Midnight',
         caption: 'Sitting close on the bus, stealing kisses and hugs.',
-        imagePath: '/media/memories/gurgaon-bus.jpg',
-        videoPath: '/media/memories/gurgaon-video-01.mp4',
+        imagePath: '/media/memories/gurgaon-bus.MOV',
+        videoPath: '/media/memories/gurgaon-bus.MOV',
       },
       {
         id: 'ggn-extra-01',

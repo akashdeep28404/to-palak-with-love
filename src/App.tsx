@@ -566,16 +566,16 @@ const MEMORIES_CONFIG = [
     subMedia: [
       {
         id: 'park-01',
-        label: 'Slow Walks & Sunbeams',
+        label: 'A Proposal in the Sunshine ♡',
         dateLabel: 'Park Date',
-        caption: 'Hand in hand under the trees with nowhere else to be.',
+        caption: 'Down on one knee under the warm golden sun—asking for forever with you.',
         imagePath: '/media/memories/park-date-01.MP4',
       },
       {
         id: 'park-02',
-        label: 'Candid Laughs',
+        label: 'Our Iconic Pose',
         dateLabel: 'Park Date',
-        caption: 'Laughing at absolutely nothing and everything all at once.',
+        caption: 'That signature us frame—pure comfort, big smiles, and a little bit of magic.',
         imagePath: '/media/memories/park-date-02.webp',
       },
       {

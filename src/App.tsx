@@ -946,7 +946,7 @@ function EditorialMedia({
         const visible = entries.some((entry) => entry.isIntersecting);
         setShouldLoad(visible);
       },
-      { rootMargin: '900px 0px' }
+      { rootMargin: '350px 0px' }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -1840,7 +1840,7 @@ function ActiveThreeStage({ minHeightClass = 'min-h-[360px]', preloadUrl = '', c
       (entries) => {
         setActive(entries.some((entry) => entry.isIntersecting));
       },
-      { rootMargin: '900px 0px' }
+      { rootMargin: '350px 0px' }
     );
     observer.observe(el);
     return () => observer.disconnect();

@@ -282,7 +282,7 @@ const MEMORIES_CONFIG = [
         label: 'Waterslides',
         dateLabel: 'Sep 2026 · Wonderland',
         caption: 'Going crazy on every waterslide.',
-        imagePath: '/media/memories/wonderland-01.MP4',
+        imagePath: '/media/memories/wonderland-video-01.MP4',
       },
       {
         id: 'wl-soaked',

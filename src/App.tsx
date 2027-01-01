@@ -932,7 +932,6 @@ function EditorialMedia({
   }, [imagePath]);
 
   useEffect(() => {
-    if (shouldLoad) return;
     const el = containerRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
       setShouldLoad(true);
@@ -940,16 +939,14 @@ function EditorialMedia({
     }
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setShouldLoad(true);
-          observer.disconnect();
-        }
+        const visible = entries.some((entry) => entry.isIntersecting);
+        setShouldLoad(visible);
       },
-      { rootMargin: '500px 0px' }
+      { rootMargin: '900px 0px' }
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [shouldLoad]);
+  }, []);
 
   const handleMediaError = () => {
     if (retryCount < 2) {
@@ -1819,6 +1816,47 @@ function LazyThreeStage({ minHeightClass = 'min-h-[360px]', children }) {
   );
 }
 
+function ActiveThreeStage({ minHeightClass = 'min-h-[360px]', preloadUrl = '', children }) {
+  const [active, setActive] = useState(false);
+  const holderRef = useRef(null);
+
+  useEffect(() => {
+    if (preloadUrl) {
+      fetch(preloadUrl).catch(() => {});
+    }
+  }, [preloadUrl]);
+
+  useEffect(() => {
+    const el = holderRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setActive(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setActive(entries.some((entry) => entry.isIntersecting));
+      },
+      { rootMargin: '900px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={holderRef} className={active ? undefined : `w-full ${minHeightClass}`}>
+      {active ? (
+        children
+      ) : (
+        <div
+          className={`w-full ${minHeightClass} rounded-2xl border border-[#B69A72]/30 bg-[#EFE5DA]/60 flex items-center justify-center text-xs uppercase tracking-[0.2em] text-[#461E2B]/60`}
+        >
+          Preparing 3D Stage...
+        </div>
+      )}
+    </div>
+  );
+}
+
 function ThreeBouquetStage({
   step,
   zoomed,
@@ -1906,7 +1944,7 @@ function ThreeBouquetStage({
         return;
       }
 
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2));
       renderer.setSize(width, height);
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -2769,7 +2807,7 @@ function ThreeChocolateStage({ opened, onToggle, reducedMotion }) {
         return;
       }
 
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2));
       renderer.setSize(width, height);
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -3266,7 +3304,7 @@ function ThreeCakeStage({ cakeStage, onBake, reducedMotion }) {
         return;
       }
 
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2));
       renderer.setSize(width, height);
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -6144,15 +6182,17 @@ export default function App() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7">
-              <ThreeBouquetStage
-                step={bouquetStep}
-                zoomed={bouquetZoom}
-                reducedMotion={reducedMotion}
-                replayNonce={bouquetReplayNonce}
-                onReplay={replayBouquet}
-                onStepChange={setBouquetStep}
-                onGlbAssemblyStart={() => clearInterval(bouquetTimerRef.current)}
-              />
+              <ActiveThreeStage minHeightClass="min-h-[420px]" preloadUrl={mediaUrl('/media/models/bouquet.glb')}>
+                <ThreeBouquetStage
+                  step={bouquetStep}
+                  zoomed={bouquetZoom}
+                  reducedMotion={reducedMotion}
+                  replayNonce={bouquetReplayNonce}
+                  onReplay={replayBouquet}
+                  onStepChange={setBouquetStep}
+                  onGlbAssemblyStart={() => clearInterval(bouquetTimerRef.current)}
+                />
+              </ActiveThreeStage>
             </div>
 
             <div className="lg:col-span-5 space-y-6">
@@ -6262,11 +6302,13 @@ export default function App() {
                   </p>
                 </div>
 
-                <ThreeChocolateStage
-                  opened={chocoOpen}
-                  onToggle={() => setChocoOpen((o) => !o)}
-                  reducedMotion={reducedMotion}
-                />
+                <ActiveThreeStage minHeightClass="min-h-[340px]">
+                  <ThreeChocolateStage
+                    opened={chocoOpen}
+                    onToggle={() => setChocoOpen((o) => !o)}
+                    reducedMotion={reducedMotion}
+                  />
+                </ActiveThreeStage>
 
                 <div className="pt-3 border-t border-[#B69A72]/25 text-center space-y-1">
                   <p className="font-letter-script text-3xl sm:text-4xl text-[#702C3C] leading-none">
@@ -6307,11 +6349,13 @@ export default function App() {
                   </p>
                 </div>
 
-                <ThreeCakeStage
-                  cakeStage={cakeStage}
-                  onBake={handleBakeCake}
-                  reducedMotion={reducedMotion}
-                />
+                <ActiveThreeStage minHeightClass="min-h-[340px]" preloadUrl={mediaUrl('/media/models/cake.glb')}>
+                  <ThreeCakeStage
+                    cakeStage={cakeStage}
+                    onBake={handleBakeCake}
+                    reducedMotion={reducedMotion}
+                  />
+                </ActiveThreeStage>
 
                 <div className="pt-3 border-t border-[#B69A72]/25 text-center space-y-1">
                   <p className="font-letter-script text-3xl sm:text-4xl text-[#702C3C] leading-none">

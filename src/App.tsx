@@ -6793,74 +6793,101 @@ export default function App() {
       </section>
 
       {/* Lightbox Modal with Prev/Next Navigation */}
-      {lightbox && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#18080E]/88 backdrop-blur-md p-4"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="relative max-w-2xl w-full max-h-[92vh] overflow-y-auto rounded-3xl bg-[#FCF9F5] text-[#21191B] p-6 sm:p-8 shadow-2xl space-y-4">
-            <button
-              type="button"
-              onClick={() => setLightbox(null)}
-              aria-label="Close lightbox"
-              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#EFE5DA] flex items-center justify-center text-[#461E2B] hover:bg-[#702C3C] hover:text-[#F7F1EA] transition cursor-pointer"
+      {lightbox && (() => {
+        const activeItem = lightbox.items[lightbox.index];
+        const rawMediaPath = activeItem?.videoPath || activeItem?.imagePath || '';
+        const resolvedMediaUrl = mediaUrl(rawMediaPath);
+        const showAsVideo = isVideoPath(rawMediaPath);
+
+        return (
+          <div
+            onClick={() => setLightbox(null)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#18080E]/88 backdrop-blur-md p-4"
+            role="dialog"
+            aria-modal="true"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-2xl w-fit min-w-[min(92vw,340px)] max-h-[92vh] overflow-y-auto rounded-3xl bg-[#FCF9F5] text-[#21191B] p-5 sm:p-7 shadow-2xl space-y-4"
             >
-              <X className="w-4 h-4" />
-            </button>
-            <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-[#702C3C]">
-                {lightbox.items[lightbox.index]?.dateLabel}
-              </p>
-              <h3 className="font-invite-serif text-3xl text-[#21191B]">
-                {lightbox.items[lightbox.index]?.label}
-              </h3>
-            </div>
-            <EditorialMedia
-              imagePath={lightbox.items[lightbox.index]?.imagePath}
-              slotId={lightbox.items[lightbox.index]?.id}
-              label={lightbox.items[lightbox.index]?.label}
-              aspectClass="auto"
-              fitMode="contain"
-              className="max-h-[65vh] bg-[#21191B]/5"
-            />
-            <p className="text-sm text-[#21191B]/82 leading-relaxed">
-              {lightbox.items[lightbox.index]?.caption}
-            </p>
-            {lightbox.items.length > 1 && (
-              <div className="flex items-center justify-between pt-2 border-t border-[#B69A72]/30">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setLightbox((lb) => ({
-                      ...lb,
-                      index: (lb.index - 1 + lb.items.length) % lb.items.length,
-                    }))
-                  }
-                  className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#EFE5DA] text-xs text-[#461E2B] hover:bg-[#E9CECA] transition cursor-pointer"
-                >
-                  <ChevronLeft className="w-3.5 h-3.5" /> Prev
-                </button>
-                <span className="text-xs text-[#702C3C]">
-                  {lightbox.index + 1} / {lightbox.items.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setLightbox((lb) => ({
-                      ...lb,
-                      index: (lb.index + 1) % lb.items.length,
-                    }))
-                  }
-                  className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#EFE5DA] text-xs text-[#461E2B] hover:bg-[#E9CECA] transition cursor-pointer"
-                >
-                  Next <ChevronRight className="w-3.5 h-3.5" />
-                </button>
+              <button
+                type="button"
+                onClick={() => setLightbox(null)}
+                aria-label="Close lightbox"
+                className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-[#EFE5DA] flex items-center justify-center text-[#461E2B] hover:bg-[#702C3C] hover:text-[#F7F1EA] transition cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+              <div className="pr-10">
+                <p className="text-xs uppercase tracking-[0.2em] text-[#702C3C]">
+                  {activeItem?.dateLabel}
+                </p>
+                <h3 className="font-invite-serif text-2xl sm:text-3xl text-[#21191B]">
+                  {activeItem?.label}
+                </h3>
               </div>
-            )}
+
+              {resolvedMediaUrl && (
+                <div className="flex justify-center">
+                  {showAsVideo ? (
+                    <video
+                      key={resolvedMediaUrl}
+                      src={resolvedMediaUrl}
+                      controls
+                      autoPlay
+                      loop
+                      playsInline
+                      className="block max-h-[65vh] w-auto max-w-full rounded-2xl border border-[#B69A72]/45 shadow-md bg-[#18080E]"
+                    />
+                  ) : (
+                    <img
+                      key={resolvedMediaUrl}
+                      src={resolvedMediaUrl}
+                      alt={activeItem?.label || 'Memory Frame'}
+                      className="block max-h-[65vh] w-auto max-w-full rounded-2xl border border-[#B69A72]/45 shadow-md object-contain"
+                    />
+                  )}
+                </div>
+              )}
+
+              <p className="text-sm text-[#21191B]/82 leading-relaxed text-center max-w-lg mx-auto">
+                {activeItem?.caption}
+              </p>
+              {lightbox.items.length > 1 && (
+                <div className="flex items-center justify-between pt-2 border-t border-[#B69A72]/30">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightbox((lb) => ({
+                        ...lb,
+                        index: (lb.index - 1 + lb.items.length) % lb.items.length,
+                      }))
+                    }
+                    className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#EFE5DA] text-xs text-[#461E2B] hover:bg-[#E9CECA] transition cursor-pointer"
+                  >
+                    <ChevronLeft className="w-3.5 h-3.5" /> Prev
+                  </button>
+                  <span className="text-xs text-[#702C3C]">
+                    {lightbox.index + 1} / {lightbox.items.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightbox((lb) => ({
+                        ...lb,
+                        index: (lb.index + 1) % lb.items.length,
+                      }))
+                    }
+                    className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#EFE5DA] text-xs text-[#461E2B] hover:bg-[#E9CECA] transition cursor-pointer"
+                  >
+                    Next <ChevronRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </div>
   );
 }

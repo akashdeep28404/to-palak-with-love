@@ -4350,6 +4350,10 @@ export default function App() {
           0% { opacity: 0; transform: translateY(18px); }
           100% { opacity: 1; transform: translateY(0); }
         }
+        @keyframes doraemonBob {
+          0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+          50% { transform: translateY(-8px) rotate(2deg); }
+        }
 
         .letter-unfold { animation: letterUnfold 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
         .paper-unfold-real { animation: paperUnfoldReal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -4368,6 +4372,7 @@ export default function App() {
         .letter-mote { animation: letterMote 4.2s ease-in-out infinite; }
         .flourish-draw { animation: flourishDraw 1.4s ease-out 0.2s both; }
         .hero-rise { animation: heroRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .doraemon-bob { animation: doraemonBob 3.6s ease-in-out infinite; }
       `}</style>
 
       <div className="film-grain" aria-hidden="true" />
@@ -5687,8 +5692,61 @@ export default function App() {
                       </span>
                     </div>
 
-                    {/* Animated 4D Pocket Silhouette */}
-                    <div className="relative mx-auto max-w-sm pt-2">
+                    {/* Animated 4D Pocket Silhouette + Cute Doraemon */}
+                    <div className="relative mx-auto max-w-sm pt-1">
+                      {/* Cute floating Doraemon peeking over the 4D pocket */}
+                      <div className="relative flex flex-col items-center justify-center mb-2">
+                        <div className="relative flex items-center justify-center">
+                          <div
+                            className={`absolute inset-2 rounded-full blur-xl transition-all duration-700 ${
+                              bagOpen
+                                ? 'bg-[#F3D7B6]/70 scale-115'
+                                : 'bg-[#BCE0F7]/70 scale-100 group-hover:scale-110'
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <span
+                            className={`pointer-events-none absolute -top-1 -left-4 text-sm transition-all duration-500 ${
+                              bagOpen ? 'opacity-100 -translate-y-1 scale-110' : 'opacity-65'
+                            }`}
+                            aria-hidden="true"
+                          >
+                            ✨
+                          </span>
+                          <span
+                            className={`pointer-events-none absolute top-4 -right-5 text-xs text-[#702C3C] transition-all duration-500 ${
+                              bagOpen ? 'opacity-100 translate-y-0 scale-125' : 'opacity-60 translate-y-1'
+                            }`}
+                            aria-hidden="true"
+                          >
+                            ♡
+                          </span>
+                          <img
+                            src="/media/doraemon-cute.webp"
+                            alt="Cute 3D Doraemon with his 4D pocket"
+                            loading="lazy"
+                            className={`relative z-10 w-36 h-36 sm:w-44 sm:h-44 object-contain drop-shadow-[0_14px_22px_rgba(70,30,43,0.18)] transition-transform duration-700 ${
+                              reducedMotion ? '' : 'doraemon-bob'
+                            } ${
+                              bagOpen
+                                ? '-translate-y-2 scale-105 -rotate-3'
+                                : 'group-hover:-translate-y-1 group-hover:scale-[1.03]'
+                            }`}
+                          />
+                          <div
+                            className={`relative z-20 -ml-3 sm:-ml-2 self-start mt-2 px-3 py-1.5 rounded-2xl rounded-bl-sm border shadow-sm transition-all duration-500 ${
+                              bagOpen
+                                ? 'bg-[#702C3C] border-[#702C3C] text-[#FCF9F5] scale-105'
+                                : 'bg-[#FCF9F5]/95 border-[#6495B8]/45 text-[#461E2B]'
+                            }`}
+                          >
+                            <p className="text-[11px] font-medium whitespace-nowrap leading-tight">
+                              {bagOpen ? 'All for Palak Ji! ♡' : 'Psst! Tap my pocket ✨'}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
                       {/* Snack pills popping up when open */}
                       <div
                         className={`flex flex-wrap items-center justify-center gap-2 mb-3 transition-all duration-700 ${

@@ -279,9 +279,9 @@ const MEMORIES_CONFIG = [
       },
       {
         id: 'wl-waterslides',
-        label: 'Waterslides',
+        label: 'Boating Together',
         dateLabel: 'Sep 2026 · Wonderland',
-        caption: 'Going crazy on every waterslide.',
+        caption: 'Drifting on the water, just us two and the quiet smiles in between.',
         imagePath: '/media/memories/wonderland-video-01.MP4',
       },
       {
@@ -300,9 +300,9 @@ const MEMORIES_CONFIG = [
       },
       {
         id: 'wl-extra-01',
-        label: 'Rides & Screams',
+        label: 'Dreamy Walks',
         dateLabel: 'Sep 2026 · Wonderland',
-        caption: 'Laughing our hearts out on every single ride.',
+        caption: 'Walking side by side in slow motion—like time paused just for us.',
         imagePath: '/media/memories/wonderland-02.MP4',
       },
       {
@@ -321,9 +321,9 @@ const MEMORIES_CONFIG = [
       },
       {
         id: 'wl-extra-04',
-        label: 'Unspoken Wish',
+        label: 'Gift Shop Dates ♡',
         dateLabel: 'Sep 2026 · Wonderland',
-        caption: 'Ticking off a dream you never even had to ask for.',
+        caption: 'Even wandering through the gift shop feels like our own little world.',
         imagePath: '/media/memories/wonderland-05.mp4',
       },
       {
@@ -335,23 +335,23 @@ const MEMORIES_CONFIG = [
       },
       {
         id: 'wl-brownie',
-        label: 'Brownie Silk',
+        label: 'Us · Brownie & Cam',
         dateLabel: 'Sep 2026 · Wonderland',
-        caption: 'Of course, Brownie Silk to top it all off.',
+        caption: 'Sweet chocolate, our little camera, and the prettiest smile across the table.',
         imagePath: '/media/memories/brownie-silk-01.webp',
       },
       {
         id: 'wl-brownie-02',
-        label: 'Sweetest Bite',
-        dateLabel: 'Sep 2026 · Brownie Silk',
-        caption: 'Sharing every last spoonful together.',
+        label: 'Our Wolf Couple Plushies',
+        dateLabel: 'Sep 2026 · Wonderland Gift Shop',
+        caption: 'Two little wolf plushies—basically a mirror of us together forever. ♡',
         imagePath: '/media/memories/brownie-silk-02.MP4',
       },
       {
         id: 'wl-brownie-03',
-        label: 'Chocolate Happiness',
-        dateLabel: 'Sep 2026 · Brownie Silk',
-        caption: 'The best ending to the best day.',
+        label: 'Tiger?? Plushie!!',
+        dateLabel: 'Sep 2026 · Wonderland Gift Shop',
+        caption: 'Cute little plushies, though none of them are half as cute as you.',
         imagePath: '/media/memories/brownie-silk-03.MP4',
       },
       {
@@ -384,9 +384,9 @@ const MEMORIES_CONFIG = [
       },
       {
         id: 'wl-giftshop-02',
-        label: 'More Gift Shop Chaos',
+        label: 'Malkin Ji Ke Orders ♡',
         dateLabel: 'Sep 2026 · Wonderland Gift Shop',
-        caption: 'Our favourite unplanned goofy moments together.',
+        caption: 'Dutifully following every order from Malkin Ji—and loving every second of it.',
         imagePath: '/media/memories/wonderland-giftshop-02.webp',
       },
     ],

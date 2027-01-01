@@ -19,6 +19,10 @@ import {
   Music,
 } from 'lucide-react';
 
+const MEDIA_BASE = (import.meta.env.VITE_MEDIA_BASE_URL || '').replace(/\/+$/, '');
+const mediaUrl = (path: string) =>
+  path && path.startsWith('/media/') && MEDIA_BASE ? `${MEDIA_BASE}${path}` : path;
+
 // =========================================================================
 // CENTRAL EXPERIENCE CONFIGURATION & STORY CONTENT
 // =========================================================================
@@ -785,7 +789,7 @@ function useAmbientMusic() {
   };
 
   const playTrack = async (srcOverride) => {
-    const src = srcOverride || customAudioUrl || '/media/audio/what-makes-you-beautiful.mp3';
+    const src = srcOverride || customAudioUrl || mediaUrl('/media/audio/what-makes-you-beautiful.mp3');
     stopSynth();
 
     try {
@@ -1003,7 +1007,7 @@ function EditorialMedia({
     await saveMediaBlob(storageKey, file);
   };
 
-  const resolvedSrc = customSrc || imagePath;
+  const resolvedSrc = customSrc || mediaUrl(imagePath);
   const renderAsVideo = customSrc ? customIsVideo : isVideoPath(imagePath);
 
   useEffect(() => {
@@ -1238,8 +1242,8 @@ function LivingMemoryPolaroid({
       {playingVideo && videoPath && !videoFailed ? (
         <div className={`relative ${aspectClass} w-full overflow-hidden rounded-lg bg-[#21191B]`}>
           <video
-            src={videoPath}
-            poster={isVideoPath(imagePath) ? undefined : imagePath}
+            src={mediaUrl(videoPath)}
+            poster={isVideoPath(imagePath) ? undefined : mediaUrl(imagePath)}
             controls
             autoPlay
             playsInline
@@ -2346,7 +2350,7 @@ function ThreeBouquetStage({
             true
           );
         } else {
-          loadGlbModel('assemble', '/media/models/bouquet.glb', '14-Step Hello Kitty Bouquet', true);
+          loadGlbModel('assemble', mediaUrl('/media/models/bouquet.glb'), '14-Step Hello Kitty Bouquet', true);
         }
       });
 
@@ -2362,7 +2366,7 @@ function ThreeBouquetStage({
             true
           );
         } else {
-          loadGlbModel('final', '/media/models/bouquet-final.glb', 'Final Bouquet .GLB', true);
+          loadGlbModel('final', mediaUrl('/media/models/bouquet-final.glb'), 'Final Bouquet .GLB', true);
         }
       });
 
@@ -2963,7 +2967,7 @@ function ThreeChocolateStage({ opened, onToggle, reducedMotion }) {
         if (record?.blob) {
           loadGlbForSlot('box', URL.createObjectURL(record.blob), record.name || 'Box .GLB', true);
         } else {
-          loadGlbForSlot('box', '/media/models/chocolate-box.glb', 'Chocolate Box', true);
+          loadGlbForSlot('box', mediaUrl('/media/models/chocolate-box.glb'), 'Chocolate Box', true);
         }
       });
 
@@ -2977,7 +2981,7 @@ function ThreeChocolateStage({ opened, onToggle, reducedMotion }) {
             true
           );
         } else {
-          loadGlbForSlot('choco', '/media/models/chocolate.glb', 'Chocolate', true);
+          loadGlbForSlot('choco', mediaUrl('/media/models/chocolate.glb'), 'Chocolate', true);
         }
       });
 
@@ -3624,7 +3628,7 @@ function ThreeCakeStage({ cakeStage, onBake, reducedMotion }) {
           blobUrlsRef.current.push(url);
           loadGlbModel('assemble', url, record.name || 'Assemble .GLB', true);
         } else {
-          loadGlbModel('assemble', '/media/models/cake.glb', 'Assemble Cake', true);
+          loadGlbModel('assemble', mediaUrl('/media/models/cake.glb'), 'Assemble Cake', true);
         }
       });
 
@@ -3635,7 +3639,7 @@ function ThreeCakeStage({ cakeStage, onBake, reducedMotion }) {
           blobUrlsRef.current.push(url);
           loadGlbModel('done', url, record.name || 'Completed .GLB', true);
         } else {
-          loadGlbModel('done', '/media/models/cake-assembled.glb', 'Completed Cake', true);
+          loadGlbModel('done', mediaUrl('/media/models/cake-assembled.glb'), 'Completed Cake', true);
         }
       });
 
@@ -6140,17 +6144,15 @@ export default function App() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7">
-              <LazyThreeStage minHeightClass="min-h-[420px]">
-                <ThreeBouquetStage
-                  step={bouquetStep}
-                  zoomed={bouquetZoom}
-                  reducedMotion={reducedMotion}
-                  replayNonce={bouquetReplayNonce}
-                  onReplay={replayBouquet}
-                  onStepChange={setBouquetStep}
-                  onGlbAssemblyStart={() => clearInterval(bouquetTimerRef.current)}
-                />
-              </LazyThreeStage>
+              <ThreeBouquetStage
+                step={bouquetStep}
+                zoomed={bouquetZoom}
+                reducedMotion={reducedMotion}
+                replayNonce={bouquetReplayNonce}
+                onReplay={replayBouquet}
+                onStepChange={setBouquetStep}
+                onGlbAssemblyStart={() => clearInterval(bouquetTimerRef.current)}
+              />
             </div>
 
             <div className="lg:col-span-5 space-y-6">
@@ -6260,13 +6262,11 @@ export default function App() {
                   </p>
                 </div>
 
-                <LazyThreeStage minHeightClass="min-h-[340px]">
-                  <ThreeChocolateStage
-                    opened={chocoOpen}
-                    onToggle={() => setChocoOpen((o) => !o)}
-                    reducedMotion={reducedMotion}
-                  />
-                </LazyThreeStage>
+                <ThreeChocolateStage
+                  opened={chocoOpen}
+                  onToggle={() => setChocoOpen((o) => !o)}
+                  reducedMotion={reducedMotion}
+                />
 
                 <div className="pt-3 border-t border-[#B69A72]/25 text-center space-y-1">
                   <p className="font-letter-script text-3xl sm:text-4xl text-[#702C3C] leading-none">
@@ -6307,13 +6307,11 @@ export default function App() {
                   </p>
                 </div>
 
-                <LazyThreeStage minHeightClass="min-h-[340px]">
-                  <ThreeCakeStage
-                    cakeStage={cakeStage}
-                    onBake={handleBakeCake}
-                    reducedMotion={reducedMotion}
-                  />
-                </LazyThreeStage>
+                <ThreeCakeStage
+                  cakeStage={cakeStage}
+                  onBake={handleBakeCake}
+                  reducedMotion={reducedMotion}
+                />
 
                 <div className="pt-3 border-t border-[#B69A72]/25 text-center space-y-1">
                   <p className="font-letter-script text-3xl sm:text-4xl text-[#702C3C] leading-none">

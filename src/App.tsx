@@ -2773,6 +2773,27 @@ function ThreeChocolateStage({ opened, onToggle, reducedMotion }) {
   }, [opened]);
 
   useEffect(() => {
+    if (!opened || hasChocoGlb || !webglReady || !loadModelRef.current) return;
+    let active = true;
+    loadMediaBlob('model:chocolate-glb').then((record) => {
+      if (!active || !loadModelRef.current) return;
+      if (record?.blob) {
+        loadModelRef.current(
+          'choco',
+          URL.createObjectURL(record.blob),
+          record.name || 'Chocolate .GLB',
+          true
+        );
+      } else {
+        loadModelRef.current('choco', mediaUrl('/media/models/chocolate.glb'), 'Chocolate', true);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [opened, hasChocoGlb, webglReady]);
+
+  useEffect(() => {
     let disposed = false;
     let animId = null;
     let renderer = null;
@@ -3009,20 +3030,6 @@ function ThreeChocolateStage({ opened, onToggle, reducedMotion }) {
         }
       });
 
-      loadMediaBlob('model:chocolate-glb').then((record) => {
-        if (disposed) return;
-        if (record?.blob) {
-          loadGlbForSlot(
-            'choco',
-            URL.createObjectURL(record.blob),
-            record.name || 'Chocolate .GLB',
-            true
-          );
-        } else {
-          loadGlbForSlot('choco', mediaUrl('/media/models/chocolate.glb'), 'Chocolate', true);
-        }
-      });
-
       let isDragging = false;
       let downX = 0;
       let downY = 0;
@@ -3057,7 +3064,7 @@ function ThreeChocolateStage({ opened, onToggle, reducedMotion }) {
       const onUp = () => {
         if (!isDragging) return;
         isDragging = false;
-        if (movedDist < 7) {
+        if (movedDist < 16) {
           onToggleRef.current?.();
         }
       };

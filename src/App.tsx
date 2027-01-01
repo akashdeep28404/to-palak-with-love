@@ -916,6 +916,7 @@ function EditorialMedia({
   const [naturalAspect, setNaturalAspect] = useState(null);
   const [cursorFx, setCursorFx] = useState({ active: false, x: 50, y: 50, rx: 0, ry: 0 });
   const containerRef = useRef(null);
+  const videoRef = useRef(null);
   const fileInputRef = useRef(null);
   const retryTimerRef = useRef(null);
 
@@ -1004,6 +1005,26 @@ function EditorialMedia({
 
   const resolvedSrc = customSrc || imagePath;
   const renderAsVideo = customSrc ? customIsVideo : isVideoPath(imagePath);
+
+  useEffect(() => {
+    if (!shouldLoad || !renderAsVideo || mediaFailed) return;
+    const el = containerRef.current;
+    const vid = videoRef.current;
+    if (!el || !vid || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting);
+        if (visible) {
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldLoad, renderAsVideo, mediaFailed, resolvedSrc, retryCount]);
   const isAutoAspect = aspectClass === 'auto';
   const resolvedAspectClass = isAutoAspect ? '' : aspectClass;
 
@@ -1047,6 +1068,7 @@ function EditorialMedia({
         <>
           {renderAsVideo ? (
             <video
+              ref={videoRef}
               key={`${resolvedSrc}-${retryCount}`}
               src={resolvedSrc}
               preload="metadata"
@@ -1755,6 +1777,42 @@ function loadScriptOnce(src) {
     script.onerror = reject;
     document.head.appendChild(script);
   });
+}
+
+function LazyThreeStage({ minHeightClass = 'min-h-[360px]', children }) {
+  const [mounted, setMounted] = useState(false);
+  const holderRef = useRef(null);
+
+  useEffect(() => {
+    if (mounted) return;
+    const el = holderRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setMounted(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setMounted(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '600px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [mounted]);
+
+  if (mounted) return children;
+
+  return (
+    <div
+      ref={holderRef}
+      className={`w-full ${minHeightClass} rounded-2xl border border-[#B69A72]/30 bg-[#EFE5DA]/60 flex items-center justify-center text-xs uppercase tracking-[0.2em] text-[#461E2B]/60`}
+    >
+      Preparing 3D Stage...
+    </div>
+  );
 }
 
 function ThreeBouquetStage({
@@ -6082,15 +6140,17 @@ export default function App() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7">
-              <ThreeBouquetStage
-                step={bouquetStep}
-                zoomed={bouquetZoom}
-                reducedMotion={reducedMotion}
-                replayNonce={bouquetReplayNonce}
-                onReplay={replayBouquet}
-                onStepChange={setBouquetStep}
-                onGlbAssemblyStart={() => clearInterval(bouquetTimerRef.current)}
-              />
+              <LazyThreeStage minHeightClass="min-h-[420px]">
+                <ThreeBouquetStage
+                  step={bouquetStep}
+                  zoomed={bouquetZoom}
+                  reducedMotion={reducedMotion}
+                  replayNonce={bouquetReplayNonce}
+                  onReplay={replayBouquet}
+                  onStepChange={setBouquetStep}
+                  onGlbAssemblyStart={() => clearInterval(bouquetTimerRef.current)}
+                />
+              </LazyThreeStage>
             </div>
 
             <div className="lg:col-span-5 space-y-6">
@@ -6200,11 +6260,13 @@ export default function App() {
                   </p>
                 </div>
 
-                <ThreeChocolateStage
-                  opened={chocoOpen}
-                  onToggle={() => setChocoOpen((o) => !o)}
-                  reducedMotion={reducedMotion}
-                />
+                <LazyThreeStage minHeightClass="min-h-[340px]">
+                  <ThreeChocolateStage
+                    opened={chocoOpen}
+                    onToggle={() => setChocoOpen((o) => !o)}
+                    reducedMotion={reducedMotion}
+                  />
+                </LazyThreeStage>
 
                 <div className="pt-3 border-t border-[#B69A72]/25 text-center space-y-1">
                   <p className="font-letter-script text-3xl sm:text-4xl text-[#702C3C] leading-none">
@@ -6245,11 +6307,13 @@ export default function App() {
                   </p>
                 </div>
 
-                <ThreeCakeStage
-                  cakeStage={cakeStage}
-                  onBake={handleBakeCake}
-                  reducedMotion={reducedMotion}
-                />
+                <LazyThreeStage minHeightClass="min-h-[340px]">
+                  <ThreeCakeStage
+                    cakeStage={cakeStage}
+                    onBake={handleBakeCake}
+                    reducedMotion={reducedMotion}
+                  />
+                </LazyThreeStage>
 
                 <div className="pt-3 border-t border-[#B69A72]/25 text-center space-y-1">
                   <p className="font-letter-script text-3xl sm:text-4xl text-[#702C3C] leading-none">

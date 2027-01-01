@@ -68,7 +68,7 @@ const MEMORIES_CONFIG = [
         label: 'Burger King Date',
         dateLabel: '19 Jan 2026',
         caption: 'Post-movie Burger King, hoodies, and that cute smile.',
-        imagePath: '/media/memories/Burgerking.JPG.jpg',
+        imagePath: '/media/memories/Burgerking.JPG.webp',
       },
       {
         id: 'jan-19-handshake',
@@ -83,7 +83,7 @@ const MEMORIES_CONFIG = [
         label: 'Tan Cafe · Coffee & Croissant',
         dateLabel: '19 Jan 2026',
         caption: 'Hot coffee, cookie, and chocolate croissant at Tan Cafe.',
-        imagePath: '/media/memories/Tan Cafe.JPG.jpg',
+        imagePath: '/media/memories/Tan Cafe.JPG.webp',
       },
       {
         id: 'jan-19-sweet-potatoes',
@@ -104,21 +104,21 @@ const MEMORIES_CONFIG = [
         label: 'Pasta Made For Me',
         dateLabel: '21 Jan 2026',
         caption: 'The best homemade creamy pasta in a tiffin, made by my favourite chef.',
-        imagePath: '/media/memories/Pasta.JPG.jpg',
+        imagePath: '/media/memories/Pasta.JPG.webp',
       },
       {
         id: 'jan-24-corndog',
         label: 'Tao Bao Korean Cafe',
         dateLabel: '24 Jan 2026',
         caption: 'Korean corn dog, shake, and cosy cafe laughter at Tao Bao.',
-        imagePath: '/media/memories/TaoBao.JPG.jpg',
+        imagePath: '/media/memories/TaoBao.JPG.webp',
       },
       {
         id: 'jan-27-churi-house',
         label: 'Churi House · Chai, Maska Bun & Maggi',
         dateLabel: '27 Jan 2026',
         caption: 'Kulhad chai, maska bun, and our favourite Maggi to wrap January.',
-        imagePath: '/media/memories/Churihouse.JPG.jpg',
+        imagePath: '/media/memories/Churihouse.JPG.webp',
       },
       {
         id: 'jan-cafe-selfie',
@@ -177,21 +177,21 @@ const MEMORIES_CONFIG = [
         label: 'Little Surprises & Promises',
         dateLabel: '11 Feb 2026 · Promise Day',
         caption: 'Keeping all our little promises, big and small.',
-        imagePath: '/media/memories/valentine-surprises.jpg',
+        imagePath: '/media/memories/valentine-surprises.webp',
       },
       {
         id: 'valentine-hugs',
         label: 'Tightest Hugs & Smiles',
         dateLabel: '12 Feb 2026 · Hug Day',
         caption: 'Warmest hugs that make everything feel better.',
-        imagePath: '/media/memories/valentine-hugs.jpg',
+        imagePath: '/media/memories/valentine-hugs.webp',
       },
       {
         id: 'valentine-forever',
         label: 'My Forever Valentine',
         dateLabel: "14 Feb 2026 · Valentine's Day",
         caption: 'Always you, my Forever Valentine. ♡',
-        imagePath: '/media/memories/valentine-forever.jpg',
+        imagePath: '/media/memories/valentine-forever.webp',
       },
     ],
   },
@@ -202,14 +202,14 @@ const MEMORIES_CONFIG = [
     caption:
       "Another birthday, another year older...\nBut what I keep thinking about is how much better birthdays feel when there's someone like you around.\nI don't think you realise how many ordinary days with you have felt more special than birthdays themselves.",
     handwritten: 'My favourite gift was already there.',
-    imagePath: '/media/memories/birthday-akash-01.jpg',
+    imagePath: '/media/memories/birthday-akash-01.webp',
     extraPolaroids: [
       {
         id: 'birthday-akash-02',
         label: 'Midnight Wishes',
         dateLabel: '28 Apr 2026',
         caption: 'Just you, me, and the sweetest birthday vibes.',
-        imagePath: '/media/memories/birthday-akash-02.jpg',
+        imagePath: '/media/memories/birthday-akash-02.webp',
       },
       {
         id: 'birthday-akash-03',
@@ -232,7 +232,7 @@ const MEMORIES_CONFIG = [
         label: 'Cake & Smiles',
         dateLabel: '28 Apr 2026 · GIF',
         caption: 'Making birthday wishes with you right beside me.',
-        imagePath: '/media/memories/birthday-akash-gif-01.gif',
+        imagePath: '/media/memories/birthday-akash-gif-01.webp',
       },
       {
         id: 'birthday-akash-gif-02',
@@ -334,7 +334,7 @@ const MEMORIES_CONFIG = [
         label: 'Brownie Silk',
         dateLabel: 'Sep 2026 · Wonderland',
         caption: 'Of course, Brownie Silk to top it all off.',
-        imagePath: '/media/memories/brownie-silk-01.jpg',
+        imagePath: '/media/memories/brownie-silk-01.webp',
       },
       {
         id: 'wl-brownie-02',
@@ -362,7 +362,7 @@ const MEMORIES_CONFIG = [
         label: 'Side by Side',
         dateLabel: 'Sep 2026 · Wonderland',
         caption: 'Just us wandering around with the biggest smiles.',
-        imagePath: '/media/memories/wonderland-walk-02.jpg',
+        imagePath: '/media/memories/wonderland-walk-02.webp',
       },
       {
         id: 'wl-walk-03',
@@ -383,7 +383,7 @@ const MEMORIES_CONFIG = [
         label: 'More Gift Shop Chaos',
         dateLabel: 'Sep 2026 · Wonderland Gift Shop',
         caption: 'Our favourite unplanned goofy moments together.',
-        imagePath: '/media/memories/wonderland-giftshop-02.jpg',
+        imagePath: '/media/memories/wonderland-giftshop-02.webp',
       },
     ],
   },
@@ -394,14 +394,14 @@ const MEMORIES_CONFIG = [
     caption:
       "My Cappuccino turned 20!\nAnd I hope you know how much I love celebrating you.\nYour smile, your little drama, your happiness, your everything.\nI don't just want to celebrate your birthdays.\nI want to celebrate all the little days in between, too.\nHappy 20th to my favourite girl. ♡",
     handwritten: 'Twenty never looked so radiant.',
-    imagePath: '/media/memories/birthday-palak-01.jpg',
+    imagePath: '/media/memories/birthday-palak-01.webp',
     extraPolaroids: [
       {
         id: 'birthday-palak-wish',
         label: 'A Wish for You ♡',
         dateLabel: '25 Oct 2026 · Birthday Wish',
         caption: 'May every dream in your heart come true, with me cheering beside you.',
-        imagePath: '/media/memories/birthday-palak-wish.jpg',
+        imagePath: '/media/memories/birthday-palak-wish.webp',
       },
       {
         id: 'birthday-palak-02',
@@ -475,7 +475,7 @@ const MEMORIES_CONFIG = [
         label: 'McD mei v Treats<3',
         dateLabel: 'Jalandhar Dates',
         caption: 'Sweet little treats and McDonald’s stops together.',
-        imagePath: '/media/memories/jalandhar-dates-02.jpeg',
+        imagePath: '/media/memories/jalandhar-dates-02.webp',
       },
       {
         id: 'jal-03',
@@ -498,43 +498,43 @@ const MEMORIES_CONFIG = [
         label: 'Ambience Mall',
         dateLabel: '15 Dec 2026 · Gurgaon',
         caption: 'Wandering around Ambience Mall together.',
-        imagePath: '/media/memories/gurgaon-01.jpeg',
+        imagePath: '/media/memories/gurgaon-01.webp',
       },
       {
         id: 'ggn-mall-02',
         label: 'Coffee Cafe <3',
         dateLabel: '15 Dec 2026 · Gurgaon',
         caption: 'Warm coffee break and cosy café vibes.',
-        imagePath: '/media/memories/gurgaon-mall-02.jpg',
+        imagePath: '/media/memories/gurgaon-mall-02.webp',
       },
       {
         id: 'ggn-mall-03',
         label: 'Menuu !!',
         dateLabel: '15 Dec 2026 · Gurgaon',
         caption: 'Picking out all our favourites from the menu.',
-        imagePath: '/media/memories/gurgaon-mall-03.jpg',
+        imagePath: '/media/memories/gurgaon-mall-03.webp',
       },
       {
         id: 'ggn-cappuccino',
         label: 'Cappuccino',
         dateLabel: '15 Dec 2026 · Gurgaon',
         caption: 'not so good? aww still.. made a memory !! as not every hot thing be as good as my Palak ji <3 naa !!',
-        imagePath: '/media/memories/gurgaon-cappuccino.jpg',
+        imagePath: '/media/memories/gurgaon-cappuccino.webp',
       },
       {
         id: 'ggn-waffle',
         label: 'Sweetheart pouring herself in<3',
         dateLabel: '15 Dec 2026 · Gurgaon',
         caption: 'Sweetest little moment mid-adventure.',
-        imagePath: '/media/memories/gurgaon-waffle.MOV',
+        imagePath: '/media/memories/gurgaon-waffle.mp4',
       },
       {
         id: 'ggn-bus',
         label: 'The Bus Ride Back',
         dateLabel: '16 Dec 2026 · Midnight',
         caption: 'Sitting close on the bus, stealing kisses and hugs.',
-        imagePath: '/media/memories/gurgaon-bus.MOV',
-        videoPath: '/media/memories/gurgaon-bus.MOV',
+        imagePath: '/media/memories/gurgaon-bus.mp4',
+        videoPath: '/media/memories/gurgaon-bus.mp4',
       },
       {
         id: 'ggn-extra-01',
@@ -572,7 +572,7 @@ const MEMORIES_CONFIG = [
         label: 'Candid Laughs',
         dateLabel: 'Park Date',
         caption: 'Laughing at absolutely nothing and everything all at once.',
-        imagePath: '/media/memories/park-date-02.jpg',
+        imagePath: '/media/memories/park-date-02.webp',
       },
       {
         id: 'park-03',
@@ -593,14 +593,14 @@ const MEMORIES_CONFIG = [
         label: 'Your Smile in Golden Hour',
         dateLabel: 'Park Date',
         caption: 'That soft evening light hitting my favourite person.',
-        imagePath: '/media/memories/park-date-05.jpg',
+        imagePath: '/media/memories/park-date-05.webp',
       },
       {
         id: 'park-06',
         label: 'Wishing Time Would Pause',
         dateLabel: 'Park Date',
         caption: 'Never wanting the evening or the walk back to end.',
-        imagePath: '/media/memories/park-date-06.jpg',
+        imagePath: '/media/memories/park-date-06.webp',
       },
     ],
   },
@@ -6011,7 +6011,7 @@ export default function App() {
                 <span>@chaoticallyus</span>
               </div>
               <EditorialMedia
-                imagePath="/media/memories/chaoticallyus-01.jpg"
+                imagePath="/media/memories/chaoticallyus-01.webp"
                 slotId="chaoticallyus-01"
                 label="@chaoticallyus Channel"
                 aspectClass="aspect-[4/3]"
@@ -6022,7 +6022,7 @@ export default function App() {
                         label: '@chaoticallyus',
                         dateLabel: 'Our Corner of the Internet',
                         caption: 'A little bit of chaos, a lot of us. ♡ — Palak x Akash!!',
-                        imagePath: '/media/memories/chaoticallyus-01.jpg',
+                        imagePath: '/media/memories/chaoticallyus-01.webp',
                       },
                     ],
                     0
@@ -6425,7 +6425,7 @@ export default function App() {
                         className="pointer-events-none absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-5 bg-[#E9CECA]/85 border border-[#B69A72]/40 rotate-1 shadow-sm"
                       />
                       <EditorialMedia
-                        imagePath="/media/memories/marriage-polaroid-us.jpg"
+                        imagePath="/media/memories/marriage-polaroid-us.webp"
                         slotId="marriage-polaroid-us"
                         label="Us · Husband & Wifee"
                         aspectClass="aspect-[4/5]"
@@ -6436,7 +6436,7 @@ export default function App() {
                                 label: 'Official Husband & Wifee ♡',
                                 dateLabel: 'Sealed for 2027 & Always',
                                 caption: 'My Cappuccino & her Mocha Shot — official forever.',
-                                imagePath: '/media/memories/marriage-polaroid-us.jpg',
+                                imagePath: '/media/memories/marriage-polaroid-us.webp',
                               },
                             ],
                             0

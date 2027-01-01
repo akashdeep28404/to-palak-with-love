@@ -18,10 +18,14 @@ import {
   Upload,
   Music,
 } from 'lucide-react';
+import { CLOUDINARY_MEDIA_MAP } from './cloudinaryMediaMap';
 
 const MEDIA_BASE = (import.meta.env.VITE_MEDIA_BASE_URL || '').replace(/\/+$/, '');
-const mediaUrl = (path: string) =>
-  path && path.startsWith('/media/') && MEDIA_BASE ? `${MEDIA_BASE}${path}` : path;
+const mediaUrl = (path: string) => {
+  if (!path) return path;
+  if (CLOUDINARY_MEDIA_MAP[path]) return CLOUDINARY_MEDIA_MAP[path];
+  return path.startsWith('/media/') && MEDIA_BASE ? `${MEDIA_BASE}${path}` : path;
+};
 
 // =========================================================================
 // CENTRAL EXPERIENCE CONFIGURATION & STORY CONTENT

@@ -3045,10 +3045,13 @@ function ThreeChocolateStage({ opened, onToggle, reducedMotion }) {
       let targetRotX = 0.28;
       let currentRotX = 0.28;
 
+      let activePointerId = null;
       const onDown = (e) => {
+        if (activePointerId !== null) return;
+        activePointerId = e.pointerId ?? 'mouse';
         isDragging = true;
-        const cx = e.clientX ?? e.touches?.[0]?.clientX ?? 0;
-        const cy = e.clientY ?? e.touches?.[0]?.clientY ?? 0;
+        const cx = e.clientX ?? 0;
+        const cy = e.clientY ?? 0;
         downX = cx;
         downY = cy;
         prevX = cx;
@@ -3056,19 +3059,20 @@ function ThreeChocolateStage({ opened, onToggle, reducedMotion }) {
         movedDist = 0;
       };
       const onMove = (e) => {
-        if (!isDragging) return;
-        const cx = e.clientX ?? e.touches?.[0]?.clientX ?? 0;
-        const cy = e.clientY ?? e.touches?.[0]?.clientY ?? 0;
+        if (!isDragging || (e.pointerId ?? 'mouse') !== activePointerId) return;
+        const cx = e.clientX ?? 0;
+        const cy = e.clientY ?? 0;
         movedDist = Math.max(movedDist, Math.hypot(cx - downX, cy - downY));
         targetRotY += (cx - prevX) * 0.011;
         targetRotX = Math.max(-0.55, Math.min(0.75, targetRotX + (cy - prevY) * 0.007));
         prevX = cx;
         prevY = cy;
       };
-      const onUp = () => {
-        if (!isDragging) return;
+      const onUp = (e) => {
+        if (!isDragging || (e.pointerId ?? 'mouse') !== activePointerId) return;
+        activePointerId = null;
         isDragging = false;
-        if (movedDist < 16) {
+        if (movedDist < 16 && e.type !== 'pointercancel') {
           onToggleRef.current?.();
         }
       };
@@ -3082,21 +3086,18 @@ function ThreeChocolateStage({ opened, onToggle, reducedMotion }) {
       };
 
       const dom = renderer.domElement;
-      dom.addEventListener('mousedown', onDown);
-      window.addEventListener('mousemove', onMove);
-      window.addEventListener('mouseup', onUp);
-      dom.addEventListener('touchstart', onDown, { passive: true });
-      window.addEventListener('touchmove', onMove, { passive: true });
-      window.addEventListener('touchend', onUp);
+      dom.style.touchAction = 'pan-y';
+      dom.addEventListener('pointerdown', onDown);
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
       window.addEventListener('resize', onResize);
 
       cleanupEvents = () => {
-        dom.removeEventListener('mousedown', onDown);
-        window.removeEventListener('mousemove', onMove);
-        window.removeEventListener('mouseup', onUp);
-        dom.removeEventListener('touchstart', onDown);
-        window.removeEventListener('touchmove', onMove);
-        window.removeEventListener('touchend', onUp);
+        dom.removeEventListener('pointerdown', onDown);
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
         window.removeEventListener('resize', onResize);
       };
 
@@ -3703,10 +3704,13 @@ function ThreeCakeStage({ cakeStage, onBake, reducedMotion }) {
       let targetRotX = 0.22;
       let currentRotX = 0.22;
 
+      let activePointerId = null;
       const onDown = (e) => {
+        if (activePointerId !== null) return;
+        activePointerId = e.pointerId ?? 'mouse';
         isDragging = true;
-        const cx = e.clientX ?? e.touches?.[0]?.clientX ?? 0;
-        const cy = e.clientY ?? e.touches?.[0]?.clientY ?? 0;
+        const cx = e.clientX ?? 0;
+        const cy = e.clientY ?? 0;
         downX = cx;
         downY = cy;
         prevX = cx;
@@ -3714,19 +3718,20 @@ function ThreeCakeStage({ cakeStage, onBake, reducedMotion }) {
         movedDist = 0;
       };
       const onMove = (e) => {
-        if (!isDragging) return;
-        const cx = e.clientX ?? e.touches?.[0]?.clientX ?? 0;
-        const cy = e.clientY ?? e.touches?.[0]?.clientY ?? 0;
+        if (!isDragging || (e.pointerId ?? 'mouse') !== activePointerId) return;
+        const cx = e.clientX ?? 0;
+        const cy = e.clientY ?? 0;
         movedDist = Math.max(movedDist, Math.hypot(cx - downX, cy - downY));
         targetRotY += (cx - prevX) * 0.011;
         targetRotX = Math.max(-0.5, Math.min(0.7, targetRotX + (cy - prevY) * 0.007));
         prevX = cx;
         prevY = cy;
       };
-      const onUp = () => {
-        if (!isDragging) return;
+      const onUp = (e) => {
+        if (!isDragging || (e.pointerId ?? 'mouse') !== activePointerId) return;
+        activePointerId = null;
         isDragging = false;
-        if (movedDist < 7 && stateRef.current.stageStatus === 'idle') {
+        if (movedDist < 16 && e.type !== 'pointercancel' && stateRef.current.stageStatus === 'idle') {
           triggerCakeAssemblyRef.current?.();
         }
       };
@@ -3741,21 +3746,18 @@ function ThreeCakeStage({ cakeStage, onBake, reducedMotion }) {
       };
 
       const dom = renderer.domElement;
-      dom.addEventListener('mousedown', onDown);
-      window.addEventListener('mousemove', onMove);
-      window.addEventListener('mouseup', onUp);
-      dom.addEventListener('touchstart', onDown, { passive: true });
-      window.addEventListener('touchmove', onMove, { passive: true });
-      window.addEventListener('touchend', onUp);
+      dom.style.touchAction = 'pan-y';
+      dom.addEventListener('pointerdown', onDown);
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
       window.addEventListener('resize', onResize);
 
       cleanupEvents = () => {
-        dom.removeEventListener('mousedown', onDown);
-        window.removeEventListener('mousemove', onMove);
-        window.removeEventListener('mouseup', onUp);
-        dom.removeEventListener('touchstart', onDown);
-        window.removeEventListener('touchmove', onMove);
-        window.removeEventListener('touchend', onUp);
+        dom.removeEventListener('pointerdown', onDown);
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
         window.removeEventListener('resize', onResize);
       };
 

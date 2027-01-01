@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import Hls from 'hls.js';
 import {
   Heart,
   Volume2,
@@ -26,6 +27,68 @@ const mediaUrl = (path: string) => {
   if (CLOUDINARY_MEDIA_MAP[path]) return CLOUDINARY_MEDIA_MAP[path];
   return path.startsWith('/media/') && MEDIA_BASE ? `${MEDIA_BASE}${path}` : path;
 };
+
+const toHlsUrl = (url: string) => {
+  if (
+    url &&
+    url.includes('res.cloudinary.com') &&
+    url.includes('/video/upload/') &&
+    !url.includes('/sp_auto/') &&
+    /\.(mp4|mov)$/i.test(url)
+  ) {
+    return url.replace('/video/upload/', '/video/upload/sp_auto/').replace(/\.(mp4|mov)$/i, '.m3u8');
+  }
+  return '';
+};
+
+const SmartVideo = React.forwardRef<
+  HTMLVideoElement,
+  React.VideoHTMLAttributes<HTMLVideoElement> & { src: string }
+>(({ src, onError, ...props }, forwardedRef) => {
+  const internalRef = useRef<HTMLVideoElement | null>(null);
+  const setRefs = (el: HTMLVideoElement | null) => {
+    internalRef.current = el;
+    if (typeof forwardedRef === 'function') forwardedRef(el);
+    else if (forwardedRef) forwardedRef.current = el;
+  };
+
+  useEffect(() => {
+    const video = internalRef.current;
+    if (!video || !src) return;
+    const hlsUrl = toHlsUrl(src);
+    let hls: Hls | null = null;
+
+    if (hlsUrl && video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = hlsUrl;
+    } else if (hlsUrl && Hls.isSupported()) {
+      hls = new Hls({
+        capLevelToPlayerSize: true,
+        maxBufferLength: 10,
+        maxMaxBufferLength: 20,
+        startLevel: -1,
+      });
+      hls.loadSource(hlsUrl);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.ERROR, (_evt, data) => {
+        if (data.fatal) {
+          hls?.destroy();
+          hls = null;
+          video.src = src;
+        }
+      });
+    } else {
+      video.src = src;
+    }
+
+    return () => {
+      if (hls) {
+        hls.destroy();
+      }
+    };
+  }, [src]);
+
+  return <video ref={setRefs} onError={onError} {...props} />;
+});
 
 // =========================================================================
 // CENTRAL EXPERIENCE CONFIGURATION & STORY CONTENT
@@ -1072,7 +1135,7 @@ function EditorialMedia({
         shouldLoad ? (
         <>
           {renderAsVideo ? (
-            <video
+            <SmartVideo
               ref={videoRef}
               key={`${resolvedSrc}-${retryCount}`}
               src={resolvedSrc}
@@ -1242,7 +1305,7 @@ function LivingMemoryPolaroid({
     >
       {playingVideo && videoPath && !videoFailed ? (
         <div className={`relative ${aspectClass} w-full overflow-hidden rounded-lg bg-[#21191B]`}>
-          <video
+          <SmartVideo
             src={mediaUrl(videoPath)}
             poster={isVideoPath(imagePath) ? undefined : mediaUrl(imagePath)}
             controls
@@ -6313,7 +6376,7 @@ export default function App() {
                   </p>
                 </div>
 
-                <ActiveThreeStage minHeightClass="min-h-[340px]">
+                <ActiveThreeStage minHeightClass="min-h-[340px]" preloadUrl={mediaUrl('/media/models/chocolate-box.glb')}>
                   <ThreeChocolateStage
                     opened={chocoOpen}
                     onToggle={() => setChocoOpen((o) => !o)}

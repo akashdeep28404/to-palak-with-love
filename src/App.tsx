@@ -912,6 +912,7 @@ function EditorialMedia({
   slotId,
   label = 'Memory Frame',
   aspectClass = 'aspect-[4/3]',
+  fitMode = 'cover',
   className = '',
   onExpand,
 }) {
@@ -1088,7 +1089,11 @@ function EditorialMedia({
                 }
               }}
               onError={handleMediaError}
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              className={
+                fitMode === 'contain'
+                  ? 'h-full w-full object-contain'
+                  : 'h-full w-full object-cover transition-transform duration-500 group-hover:scale-105'
+              }
             />
           ) : (
             <img
@@ -1103,7 +1108,11 @@ function EditorialMedia({
                 }
               }}
               onError={handleMediaError}
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              className={
+                fitMode === 'contain'
+                  ? 'h-full w-full object-contain'
+                  : 'h-full w-full object-cover transition-transform duration-500 group-hover:scale-105'
+              }
             />
           )}
 
@@ -6732,7 +6741,7 @@ export default function App() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="relative max-w-xl w-full rounded-3xl bg-[#FCF9F5] text-[#21191B] p-6 sm:p-8 shadow-2xl space-y-4">
+          <div className="relative max-w-2xl w-full max-h-[92vh] overflow-y-auto rounded-3xl bg-[#FCF9F5] text-[#21191B] p-6 sm:p-8 shadow-2xl space-y-4">
             <button
               type="button"
               onClick={() => setLightbox(null)}
@@ -6753,7 +6762,9 @@ export default function App() {
               imagePath={lightbox.items[lightbox.index]?.imagePath}
               slotId={lightbox.items[lightbox.index]?.id}
               label={lightbox.items[lightbox.index]?.label}
-              aspectClass="aspect-[4/3]"
+              aspectClass="auto"
+              fitMode="contain"
+              className="max-h-[65vh] bg-[#21191B]/5"
             />
             <p className="text-sm text-[#21191B]/82 leading-relaxed">
               {lightbox.items[lightbox.index]?.caption}
